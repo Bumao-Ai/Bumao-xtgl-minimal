@@ -1,5 +1,20 @@
 # Changelog
 
+## 版本口径统一 — 2026-11-15
+
+一个应用只留一个版本号。本端现役号 0.34，与发布仓应用内自述、以及本次对齐的新标签 v0.34 一致；
+今后标签名一律为 "v" ＋主号，废除独立递增编号。三端各取应用内自述现值
+（个人版 0.32／社区版 0.36／极简版 0.34），同端内部不再出现第二格。
+旧标签与已发 Release 锚点属历史卷，不回改、不删除。
+本轮只改对外自述与版本号口径，不改判据、不改核心件集合、不动 `kernel/`。
+
+**English** — One version number per application. The active version of this edition is 0.34,
+consistent with the in-app metadata and the newly aligned tag v0.34. Tag names are hereafter
+"v" plus the active version; independent tag numbering is retired. The three editions keep
+their own in-app versions (0.32 / 0.36 / 0.34) while each edition keeps a single number
+internally. Historical tags and published releases are left untouched. Documentation and
+version strings only; no verdict change, no core-file-set change, `kernel/` untouched.
+
 ## 0.34 — 2026-11-09
 
 本版只改对外自述与版本号，不改判据、不改核心件集合，也不动 `kernel/`。
