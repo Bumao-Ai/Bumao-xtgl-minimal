@@ -1,11 +1,5 @@
 # Bumao XTGL · Minimal
 
-Status: maintenance pause
-状态：维护暂停，稳定可用
-
-> **Maintenance pause** — this line is written in every release. Which release counts as the final paused one is not decided yet, so releases continue at irregular intervals.
-> **维护暂停** — 这一行每版照写。哪一版才算最终暂停版尚未确定，因此仍按不定时更新发布。
-
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![rules](https://img.shields.io/badge/rules-0-lightgrey)
@@ -73,10 +67,6 @@ Add your rules by dropping chapter files into `10_rac/` and following the loader
 
 快速开始沿用上方命令块。`A10` 在没有当日授权条目时**显式判拒（DENY）**：本版随包的审批册是零条目结构模板，所以它红着，结果是 FAIL 而不是 PASS；「按设计红」只指公开仓不随附当日授权凭据，不等于豁免。detail 首段写 `A10 判定=DENY` 并标明策略 `deny`。
 
-## Roadmap (historical note)
-
-The 0.2 trio (pre-constraint / mid-supervision / post-audit) landed in the maintainer's live edition on 2026-11-09 (historical evidence; personal was not re-run that day). This repo is a desensitized template and does not ship the supervisor (`BUMO_JIANCHA_MODE=off`). On 2026-12-02 the three-end `check --strict` re-run was all green (community 44 / minimal 28 / personal 85). Current-version capabilities are described in "Current version" above.
-
 ## Architecture
 
 ```mermaid
@@ -128,8 +118,6 @@ Copyright 2026 Bumao
 ---
 
 # Bumao XTGL · Minimal（中文）
-
-状态：维护暂停，稳定可用
 
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![python](https://img.shields.io/badge/python-3.12%2B-blue)
@@ -186,10 +174,6 @@ python BumaoXTGL_Minimal_v01.py check --strict   # 退出码即结论
 | 变更记录 | [CHANGELOG.md](CHANGELOG.md) | — |
 
 `A10` 的通过条件是随包 `30_taizhang/shenpi_jilu.txt` 里有当日的授权条目。本版随附该文件 0 条 2026-11-09 条目＋2 条 2026-12-02 条目，因此克隆本 tag 后 `A10` 为 PASS（三态 `changed`：契约当日变更，当日条目覆盖）。若把该文件换成空模板，`A10` 即显式判拒（DENY）——结果是 FAIL，绝不是 PASS；通过凭的是随附条目，不是豁免。
-
-## Roadmap（历史注记）
-
-0.2 三项（执行前约束／执行中监管／执行后审计）已于 2026-11-09 在维护者活区落地（历史留证，personal 当日未重跑）。本仓为脱敏模板，不随附监督执行器（`BUMO_JIANCHA_MODE=off`）。2026-12-02 三端 `check --strict` 复跑全绿（community 44／minimal 28／personal 85）。当前版本能力见上文「当前版本」。
 
 ## 架构
 
