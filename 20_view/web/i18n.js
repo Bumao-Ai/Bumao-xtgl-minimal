@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* XTGL 控制台轻量双语：中文原文 → 英文替换（子串级）。
  * 不引入框架、不打包；英文模式由 ?lang=en 或 localStorage 决定。
  * 数据文件（规则、目标、元信息）保持原文，界面壳层翻译。
