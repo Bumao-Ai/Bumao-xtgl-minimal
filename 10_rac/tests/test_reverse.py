@@ -18,7 +18,7 @@
 
 零规则版（裁定04）本机 10_rac/rules/ 为空，没有可损坏的真件；旧版直接改写
 rules/r01_core.json 的做法因此失效（目标文件不存在），且 engine 已随 D1 外迁到
-HX/kernel/bumao_core。本版改为：把 examples/r01_core.json 复制进临时目录，
+ROOT/kernel/bumao_core。本版改为：把 examples/r01_core.json 复制进临时目录，
 让子进程把 rules_db.RULES_DIR 指到那里再导入 wrapper，取真注册的 G04 判定。
 全程不碰本仓任何文件，损坏只发生在沙箱里。
 """

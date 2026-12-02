@@ -45,7 +45,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def _find_gcml(p):
+def _find_root(p):
     """向上找工作区根：锚点是「这一层有 00_meta 子目录」"""
     q = p
     while q:

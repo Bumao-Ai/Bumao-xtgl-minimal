@@ -22,7 +22,7 @@ No check is removed. Each gate is registered via core.register(gid, fn, label).
 import os, sys, re, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT_DIR = HERE  # HX/minimal/10_rac
+ROOT_DIR = HERE  # ROOT/minimal/10_rac
 
 # Insert kernel path for bumao_core import（内核已内嵌：本仓根目录 kernel/bumao_core）
 _kernel_dir = os.path.abspath(os.path.join(HERE, "..", "kernel", "bumao_core"))

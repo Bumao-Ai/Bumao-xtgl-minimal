@@ -179,7 +179,7 @@ async function post(url,data){
 }
 
 function applyPlaceholders(){
-  $('root').placeholder=T('<项目根目录，如 …\\HX\\community>','<project root, e.g. …\\HX\\community>');
+  $('root').placeholder=T('<项目根目录，如 …\\ROOT\\community>','<project root, e.g. …\\ROOT\\community>');
   if(!_realRoot) $('root').setAttribute('aria-label',T('项目根目录','Project root'));
   $('wsname').placeholder=T('例如 我的治理工作区','e.g. My governance workspace');
   $('taskname').placeholder=T('例如 搭好第一版工作区','e.g. Set up the first workspace');
