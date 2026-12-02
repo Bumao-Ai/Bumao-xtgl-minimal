@@ -7,65 +7,61 @@
 ![runtime](https://img.shields.io/badge/runtime-stdlib%20only-informational)
 [![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/Bumao-Ai/badge.svg)](https://hub.xerj.org/contributors/Bumao-Ai)
 
-> **Two version spaces** — the in-app version in `00_meta/meta.json` is `0.35`; the repository release tag is `v0.35`. Since the 2026-11-14 ruling they are aligned to one number: the tag is the in-app version with a `v` prefix.
-> **两个版本空间** — 应用内版本（`00_meta/meta.json`）是 `0.35`；仓库发布 tag 是 `v0.35`。自 2026-11-14 裁定后二者对齐为同一号：tag 即应用内版本加 `v` 前缀。
->
-> **Cold start** — to resume iteration, start from [`RETURN_HERE.md`](RETURN_HERE.md).
-> **冷启动** — 恢复迭代从 [`RETURN_HERE.md`](RETURN_HERE.md) 开始。
+> **Version** — the application version is `0.35`; the corresponding release tag is `v0.35`.
+> **版本** — 应用内版本为 `0.35`，对应的发布版本标签为 `v0.35`。
 
-Zero-rule skeleton of Bumao XTGL: 28 structural checks, your rules, stdlib only. Start here if you want to write your own rule set.
+A minimal Bumao XTGL skeleton with 28 structural checks and no predefined rules. Add your own rules and run everything with the Python standard library—no third-party packages required.
 
 **What it is** — the smallest edition: structure and verdict engine, no rules.
 **Who it's for** — people who already have rules of their own and only want the machinery.
 **What it solves** — the cost of building a compliance skeleton from zero.
 
 ![check --strict](docs/screens/check-terminal.png)
-*Real output of `check --strict` on a fresh clone (1/28 red: A10 — the shipped ledger template has zero entries, so it prints an explicit DENY, FAIL not PASS).*
+*Example of an authorization failure: when no qualifying authorization record is present, `A10` returns `DENY` and the check exits with a failure.*
 
 ## Current version v0.35 — what this release brings
 
-- **28 checks / minimal kernel**.
-- Minimal edition: keeps constraint / supervision / audit gates and verifiable verdicts, strips redundant views.
-- One aligned number: in-app meta version equals the release tag with a `v` prefix.
-- Desensitized public template; local-first, no cloud dependency.
-- Verified 2026-12-02: three-end `check --strict` all green (44 / 28 / 85).
+- **28 structural checks and a minimal verification engine.**
+- Add your own rules without starting the project structure from scratch.
+- Uses only the Python standard library and runs locally without a cloud service.
+- Application version `0.35` corresponds to release tag `v0.35`.
+- Internal-only information is not included. Use the commands below to verify your own copy.
 
 ## Quick start (30 seconds)
 
 ```bash
-git clone -b v0.35 https://github.com/Bumao-Ai/Bumao-xtgl-minimal.git
-cd Bumao-xtgl-minimal/10_rac
+git clone -b v0.35 https://github.com/Bumao-Ai/bumao-xtgl-minimal.git
+cd bumao-xtgl-minimal/10_rac
 python BumaoXTGL_Minimal_v01.py whoami
 python BumaoXTGL_Minimal_v01.py check --strict   # exit code is the verdict
 ```
 
 Add your rules by dropping chapter files into `10_rac/` and following the loader in `rules_db.py`; `render.py` regenerates the views. `zero_rules` is declared in `00_meta/meta.json`, so the skeleton passes without inventing content.
 
-`v0.35` is the tag this README was released with; see Releases and verify the zip with `SHA256SUMS`.
+Download the `v0.35` release from the Releases page and verify the archive against `SHA256SUMS`.
 
-## Proof of work
+## Verification
 
-| Item | Value | Source |
+| Item | Value | How to verify |
 |---|---|---|
-| Commits at `v0.35` | — | 远端由 API 合成提交，本地与远端计数不同，不虚标 |
-| Last commit | 2026-12-02 | `git log -1 --date=short` |
-| Rules | 0 (declared) | `check --strict` → `0 ch / 0 cls (zero_rules declared)` |
-| Check items | 28 | `check --strict` conclusion (`ALL PASS`, A 12 + B 16) |
-| Reverse cases | 5 | `10_rac/tests/test_reverse.py`; last run 5/5 pass |
-| Defect ledger | 0 real closed items | `30_taizhang/quexian_taizhang.txt` holds 2 sanitized sample rows |
-| Adapter cases | 10 | `10_rac/tests/test_pretool.py`; last run 10/10 pass (incl. bound-token refusal) |
-| Releases | 16 tags, `v0.1` → `v0.35`, 2026-11-08 → 2026-12-02 | `git tag` |
+| Commits at `v0.35` | 36 | `git rev-list --count v0.35` |
+| Rules | 0; add your own | `00_meta/meta.json` |
+| Structural checks | 28 | Final result of `check --strict` |
+| Reverse test cases | 5 | `10_rac/tests/test_reverse.py` |
+| Defect records | 2 sanitized examples | `30_taizhang/quexian_taizhang.txt` |
+| Adapter test cases | 10 | `10_rac/tests/test_pretool.py` |
+| Repository tags | 16 | `git tag` |
 | Changelog | [CHANGELOG.md](CHANGELOG.md) | — |
 
-`A10` passes while the shipped `30_taizhang/shenpi_jilu.txt` carries a same-day authorized entry. This edition ships that file with 0 entries dated 2026-11-09 plus 2 dated 2026-12-02, so a clone of this tag passes `A10` (state `changed`: the version contract changed that day and a same-day entry covers it). If you replace the file with an empty template, `A10` becomes an explicit **DENY** — the result is FAIL, never PASS; the pass is carried by the shipped entries, not by a waiver.
+`A10` requires an authorization record that matches the current contract change. Without a qualifying record, it returns `DENY` and the run fails. The released package includes the records used for its verification; replacing them with an empty template intentionally changes the result to a failure.
 
 ## 中文
 
-- **是什么**：不带规则的最小发行版（骨架）。
-- **给谁用**：已有自己的规矩、只要判定引擎与结构的人。
-- **解决什么**：从零搭一套合规骨架的成本。
+- **是什么**：不预置规则的最小版本，提供项目结构和验证引擎。
+- **给谁用**：已有自己的规则，只需要结构、检查和结果判定功能的人。
+- **解决什么**：省去从零搭建规则目录、视图和检查流程的工作。
 
-快速开始沿用上方命令块。`A10` 在没有当日授权条目时**显式判拒（DENY）**：本版随包的审批册是零条目结构模板，所以它红着，结果是 FAIL 而不是 PASS；「按设计红」只指公开仓不随附当日授权凭据，不等于豁免。detail 首段写 `A10 判定=DENY` 并标明策略 `deny`。
+使用上方命令即可开始。没有符合条件的授权记录时，`A10` 会明确拒绝并返回失败；这是一项授权检查，不会被自动豁免。
 
 ## Architecture
 
@@ -85,7 +81,7 @@ flowchart TB
 |---|---|---|
 | Source structure | A1–A11, A13 | loader runs, IDs unique, blocks contiguous, references resolve, no empty clauses, entry compiles |
 | Authorization | A10, A13 | approval ledger and quoted authorization; without a ledger → explicit **DENY** (FAIL), not a waiver |
-| Kernel gates | G01–G09 | meta present, semver, rule files parse, IDs unique and consistent, clause shape, blocks, references |
+| Kernel gates | G01–G09 | metadata present, valid semantic version, parseable rule files, unique and consistent IDs, clause shape, blocks, references |
 | Views and guards | G10–G16 | views in sync, version injected, render idempotent, L3/L4 guards and adapter behave, reverse fixture detected |
 
 Total: 12 structure checks + 16 kernel checks = **28 checks**.
@@ -125,84 +121,81 @@ Copyright 2026 Bumao
 ![checks](https://img.shields.io/badge/checks-28-brightgreen)
 ![runtime](https://img.shields.io/badge/runtime-stdlib%20only-informational)
 
-> **两个版本空间** — 应用内版本（`00_meta/meta.json`）是 `0.35`；仓库发布 tag 是 `v0.35`。自 2026-11-14 裁定后二者对齐为同一号：tag 即应用内版本加 `v` 前缀。
->
-> **冷启动** — 恢复迭代从 [`RETURN_HERE.md`](RETURN_HERE.md) 开始。
+> **版本** — 应用内版本为 `0.35`，对应的发布版本标签为 `v0.35`。
 
-零规则的 Bumao XTGL 骨架：28 道结构检查、规则由你写、只用标准库。想自己写规则集的人从这里开始。
+Bumao XTGL 的最小骨架：提供 28 项结构检查，不预置规则，只使用 Python 标准库。适合希望编写自己规则集的用户。
 
-**是什么** — 最小发行版：结构与判定引擎，不带规则。
-**给谁用** — 已有自己的规矩、只要这套机制的人。
-**解决什么** — 从零搭一套合规骨架的成本。
+**是什么** — 最小版本：提供项目结构和判定引擎，不预置规则。
+**给谁用** — 已有自己的规则，只需要检查与判定机制的人。
+**解决什么** — 省去从零搭建规则目录和检查流程的工作。
 
 ![check --strict](docs/screens/check-terminal.png)
-*全新克隆上 `check --strict` 的真实输出（1/28 红：A10——随包审批册是零条目模板，所以显式判拒，结果是 FAIL 而不是 PASS）。*
+*授权检查失败的示例：没有符合条件的授权记录时，`A10` 会明确拒绝，检查以失败状态退出。*
 
 ## 当前版本 v0.35 — 本版带来什么
 
-- **28 项检查／最小内核**。
-- 精简版：保留约束／监管／审计三闸与可核验结论，去掉冗余视图，开箱即用。
-- 一格一号：应用内 meta 版本与发布 tag 加 `v` 前缀后同一号。
-- 脱敏公开模板；本地优先、不依赖云。
-- 2026-12-02 核验：三端 `check --strict` 全绿（44／28／85）。
+- **28 项结构检查和最小验证引擎。**
+- 可以添加自己的规则，无需从零搭建项目结构。
+- 只使用 Python 标准库，在本地运行，不依赖云服务或第三方软件包。
+- 应用内版本 `0.35` 对应发布版本标签 `v0.35`。
+- 不包含内部专用信息；可使用下方命令验证自己的副本。
 
 ## 快速开始（30 秒）
 
 ```bash
-git clone -b v0.35 https://github.com/Bumao-Ai/Bumao-xtgl-minimal.git
-cd Bumao-xtgl-minimal/10_rac
+git clone -b v0.35 https://github.com/Bumao-Ai/bumao-xtgl-minimal.git
+cd bumao-xtgl-minimal/10_rac
 python BumaoXTGL_Minimal_v01.py whoami
 python BumaoXTGL_Minimal_v01.py check --strict   # 退出码即结论
 ```
 
-往 `10_rac/` 里丢章文件即添加规则，并按 `rules_db.py` 的装载方式对齐；`render.py` 重新生成视图。`zero_rules` 在 `00_meta/meta.json` 中声明，所以骨架无需编造内容即可通过。
+将规则章节文件放入 `10_rac/`，并按照 `rules_db.py` 的加载方式组织；运行 `render.py` 重新生成视图。`00_meta/meta.json` 中的 `zero_rules` 声明表示默认不带规则，因此空骨架也可以执行检查。
 
-`v0.35` 是本 README 随附发布的 tag；见 Releases，并用 `SHA256SUMS` 校验 zip。
+从发布页面下载 `v0.35`，并使用 `SHA256SUMS` 校验压缩包。
 
-## 工作留痕
+## 核验信息
 
-| 项 | 实测值 | 取值来源 |
+| 项目 | 内容 | 验证方式 |
 |---|---|---|
-| `v0.35` 处的提交数 | — | 远端由 API 合成提交，本地与远端计数不同，不虚标 |
-| 最近提交 | 2026-12-02 | `git log -1 --date=short` |
-| 规则 | 0（已声明） | `check --strict` → `0 ch / 0 cls (zero_rules declared)` |
-| 检查项 | 28 | `check --strict` 结论行（`ALL PASS`，A段 12 项 + B段 16 项） |
-| 反向用例 | 5 | `10_rac/tests/test_reverse.py`；最近一次 5/5 通过 |
-| 缺陷台账 | 0 条真实闭环 | `30_taizhang/quexian_taizhang.txt` 仅 2 行脱敏样例 |
-| 适配器用例 | 10 | `10_rac/tests/test_pretool.py`；最近一次 10/10 通过（含绑定令牌拒绝） |
-| 发布 | 16 个 tag，`v0.1` → `v0.35`，2026-11-08 → 2026-12-02 | `git tag` |
+| `v0.35` 的提交数 | 36 | `git rev-list --count v0.35` |
+| 规则 | 默认 0 条，由你添加 | `00_meta/meta.json` |
+| 结构检查 | 28 项 | `check --strict` 的最终结果 |
+| 反向测试用例 | 5 个 | `10_rac/tests/test_reverse.py` |
+| 缺陷记录 | 2 条已去除敏感信息的示例 | `30_taizhang/quexian_taizhang.txt` |
+| 适配器测试用例 | 10 个 | `10_rac/tests/test_pretool.py` |
+| 仓库版本标签 | 16 个 | `git tag` |
 | 变更记录 | [CHANGELOG.md](CHANGELOG.md) | — |
 
-`A10` 的通过条件是随包 `30_taizhang/shenpi_jilu.txt` 里有当日的授权条目。本版随附该文件 0 条 2026-11-09 条目＋2 条 2026-12-02 条目，因此克隆本 tag 后 `A10` 为 PASS（三态 `changed`：契约当日变更，当日条目覆盖）。若把该文件换成空模板，`A10` 即显式判拒（DENY）——结果是 FAIL，绝不是 PASS；通过凭的是随附条目，不是豁免。
+`A10` 需要与当前接口变更相符的授权记录。没有符合条件的记录时，它会明确拒绝，本次运行失败。发布包包含该版本验证所需的记录；如果将其替换为空白模板，检查会按预期失败。
 
 ## 架构
 
-（图示沿用上方 mermaid 流程：`00_meta/meta.json`（zero_rules）→ `10_rac` 引擎 ← 你的章文件；引擎 → `kernel/bumao_core` 与文本视图 → `ALL PASS` / `FAIL`。）
+架构与上方图示一致：`00_meta/meta.json` 声明配置，`10_rac` 读取你添加的规则文件，检查引擎调用 `kernel/bumao_core` 并生成文本视图，最后给出通过或失败的结果。
 
 ## 检查什么
 
-| 组 | 检查 | 证明了什么 |
+| 类别 | 检查项 | 检查内容 |
 |---|---|---|
-| 源结构 | A1–A11、A13 | 装载器可运行、ID 唯一、块连续、引用可解析、无空条款、入口可编译 |
-| 授权 | A10、A13 | 审批台账与引用式授权；无台账 → 显式 **DENY**（FAIL），不是豁免 |
-| 内核闸门 | G01–G09 | meta 存在、semver 合规、规则文件可解析、ID 唯一一致、条款形态、块、引用 |
-| 视图与守卫 | G10–G16 | 视图同步、版本注入、渲染幂等、L3/L4 守卫与适配器行为、反向样本可检出 |
+| 规则文件结构 | A1–A11、A13 | 加载器可运行、标识唯一、块连续、引用可解析、无空条款、入口可编译 |
+| 授权 | A10、A13 | 授权记录及其引用；没有记录表时明确拒绝并判定失败，不会自动豁免 |
+| 内核检查 | G01–G09 | 元数据存在、版本号符合语义化规范、规则文件可解析、标识唯一且一致、条款格式、内容块和引用正确 |
+| 视图与保护检查 | G10–G16 | 视图保持同步、版本自动写入、重复渲染结果一致、L3/L4 保护检查与适配器行为、反向样本可检出 |
 
-合计：12 道结构检查 + 16 道内核检查 = **28 道检查**。
+合计：12 项结构检查 + 16 项内核检查 = **28 项检查**。
 
 ## 目录
 
-![随包目录树](docs/screens/layout.png)
-*本仓真实的目录树。*
+![随版本提供的目录树](docs/screens/layout.png)
+*本仓库真实的目录树。*
 
 ```text
 00_meta/      meta.json（zero_rules、version）
 10_rac/       引擎入口、render.py、rules_db.py、rules/
 20_view/      生成的视图
-30_taizhang/  台账与基线
+30_taizhang/  记录表与基线
 90_lishi/     历史
-kernel/       随包 bumao_core
-docs/screens/ 本 README 用到的截图
+kernel/       随版本提供的 bumao_core
+docs/screens/ 本文用到的截图
 ```
 
 ## 文档与许可
