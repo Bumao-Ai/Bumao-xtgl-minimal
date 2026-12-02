@@ -31,7 +31,7 @@
     importlib 不认作源文件（spec_from_file_location 返回 loader=None）——
     「新旧同判」在本仓库结构上跑不出来，本件不再声称能证它。
   · 旧引擎比对退到 --old-engine-audit，输出只作参考，一律不进结论。
-    历史教训：90_lishi 归档件的 HERE/HX 锚点上移一级，它扫的是另一套磁盘状态，
+    历史教训：90_lishi 归档件的 HERE/ROOT 锚点上移一级，它扫的是另一套磁盘状态，
     文件扫描类闸门会在空目标上轻松全绿——那是假绿。
 
 反向用例每轮必跑，任何一条没被拦住，整体判 FAIL：
@@ -54,7 +54,7 @@
   · 语料为空时 C3 无从判定，不判通过（防空洞绿）。
 
 退出码：0 = 实物判据全绿且反向用例全部被拦住；1 = 其余任何情况；
-        2 = 环境不满足（必须在 <HX>/kernel/bumao_core 且三端同级检出），不判 PASS/FAIL。
+        2 = 环境不满足（必须在 <ROOT>/kernel/bumao_core 且三端同级检出），不判 PASS/FAIL。
 
 生效：2026-11-04 ｜ 判据改写：2026-11-06
       原版失效项与结论行解析回归另行留档。
@@ -72,16 +72,16 @@ import sys
 import tempfile
 import time
 
-HERE = os.path.dirname(os.path.abspath(__file__))          # .../HX/kernel/bumao_core
-KERNEL = os.path.dirname(HERE)                             # .../HX/kernel
-HX = os.path.dirname(KERNEL)                               # .../HX
+HERE = os.path.dirname(os.path.abspath(__file__))          # .../ROOT/kernel/bumao_core
+KERNEL = os.path.dirname(HERE)                             # .../ROOT/kernel
+ROOT = os.path.dirname(KERNEL)                               # .../ROOT
 PY = sys.executable
 
-# 端列表从 HX 目录结构发现：同时含 10_rac 与 20_view 的目录即为一端；不硬编码端名。
+# 端列表从 ROOT 目录结构发现：同时含 10_rac 与 20_view 的目录即为一端；不硬编码端名。
 EDITIONS = tuple(sorted(
-    d for d in os.listdir(HX)
-    if os.path.isdir(os.path.join(HX, d, "10_rac"))
-    and os.path.isdir(os.path.join(HX, d, "20_view"))
+    d for d in os.listdir(ROOT)
+    if os.path.isdir(os.path.join(ROOT, d, "10_rac"))
+    and os.path.isdir(os.path.join(ROOT, d, "20_view"))
 ))
 
 # C3 的比对粒度：条款行归一后至少这么长才纳入判据。
@@ -174,7 +174,7 @@ def parse_args():
 
 
 def edition_dir(edition):
-    return os.path.join(HX, edition)
+    return os.path.join(ROOT, edition)
 
 
 def rac_dir(edition):
@@ -196,7 +196,7 @@ def find_old_engine(edition):
     """旧引擎定位。返回 (path, kind, anchors_ok)。只读，不写。
 
     锚点判据留着，因为它决定归档件能不能当参考：旧引擎开头三行是
-        HERE = dirname(abspath(__file__));  HX = dirname(HERE);  ROOTDIR = dirname(HX)
+        HERE = dirname(abspath(__file__));  ROOT = dirname(HERE);  ROOTDIR = dirname(ROOT)
     只有脚本就在 10_rac 下时这三个锚点才指向正确产品目录；
     90_lishi 归档件整体上移一级，扫的是另一套磁盘状态。
     文件名必须含 ".bak"：10_rac 下还躺着 engine_shared.py 与 engine_wrapper_v2.py
@@ -650,27 +650,27 @@ def audit_old_engine(edition, timeout, allow_archived=False):
 
 
 def _env_ok():
-    """运行前提：<HX>/kernel/bumao_core 布局 + 三端同级检出。
+    """运行前提：<ROOT>/kernel/bumao_core 布局 + 三端同级检出。
 
     返回 (ok, msg)。ok=False 时 main 以退出码 2 结束，不判 PASS/FAIL。
-    根因：本件把 HX 当作「本件上两级」。发布仓布局下 bumao_core 直接在 repo 根，
+    根因：本件把 ROOT 当作「本件上两级」。发布仓布局下 bumao_core 直接在 repo 根，
     上两级会落到仓外目录，扫到的是别的仓——既有误报 PASS，也有误报 FAIL。
     """
     parent = os.path.dirname(HERE)
     if os.path.basename(parent).lower() != "kernel":
         return False, (
-            "需要三端同级检出：本件必须位于 <HX>/kernel/bumao_core 布局。\n"
+            "需要三端同级检出：本件必须位于 <ROOT>/kernel/bumao_core 布局。\n"
             "  当前 HERE = %s\n"
             "  父目录名 = %s（应为 kernel）\n"
-            "  说明：单仓 clone 或发布仓布局下，HX 会指到仓外目录；本件拒绝在此运行。"
+            "  说明：单仓 clone 或发布仓布局下，ROOT 会指到仓外目录；本件拒绝在此运行。"
             % (HERE, os.path.basename(parent)))
     if len(EDITIONS) < 3:
         return False, (
             "需要三端同级检出（community／minimal／personal，各含 10_rac 与 20_view）。\n"
-            "  当前 HX = %s\n"
+            "  当前 ROOT = %s\n"
             "  发现 %d 端：%s\n"
             "  说明：C1/C2/C3 是三端等价判据，少于三端不判 PASS/FAIL。"
-            % (HX, len(EDITIONS), ", ".join(EDITIONS) or "（无）"))
+            % (ROOT, len(EDITIONS), ", ".join(EDITIONS) or "（无）"))
     return True, ""
 
 
@@ -687,7 +687,7 @@ def main():
     workdir = _workdir()
     bad = []
     print("三端等价性用例 · 三件实物判据 · %s" % time.strftime("%Y-%m-%d %H:%M:%S"))
-    print("HX = %s" % HX)
+    print("ROOT = %s" % ROOT)
     print("PY = %s" % PY)
     print("被测端 = %s ｜ 沙盒 = %s（反向用例在此造件，不碰 10_rac）"
           % (", ".join(editions), workdir))

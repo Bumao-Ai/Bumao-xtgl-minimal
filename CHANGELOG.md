@@ -19,7 +19,7 @@ version strings only; no verdict change, no core-file-set change, `kernel/` unto
 
 本版只改对外自述与版本号，不改判据、不改核心件集合，也不动 `kernel/`。
 
-- **加号依据：0.33→0.34（+0.01 同档正常晋升）** — 依据 `HX\personal\20_view\di00_qidong_zongze.txt` L55—60 的 0.6.8 规则；随包内核仍 core `v0.2.6`，不跨档再加号。
+- **加号依据：0.33→0.34（+0.01 同档正常晋升）** — 依据 `ROOT\personal\20_view\di00_qidong_zongze.txt` L55—60 的 0.6.8 规则；随包内核仍 core `v0.2.6`，不跨档再加号。
 - **②执行中监管改为实跑口径** — README 双语 Roadmap 第 2 条改写为 2026-11-09 的真实复跑：动作级记录（`op_id`／目标／结果）之外，序列执行中有人在单外改动，下一次动作前即以 `EXTERNAL_DRIFT` 中断，生成证据包（`halt.json`／`diff.txt`／账本快照／`manifest.sha256`）；恢复须先 recover 再经人工批准 resume 才能继续。绕过入口只记为「仅事后可查」，不计入已覆盖。
 - **本轮复跑范围** — `community`、`minimal` 两个活区各跑一次中途越界中断（halt → recover → resume → done 全过，`shenji` 按 `op_id` 导出动作链）；`personal` 沿用当日早间演练留证，未重跑。
 - **计数与版本同步** — 发布 tag 由 `v0.21` 改为 `v0.22`，tag 总数 13→14；随附 2026-11-09 授权条目 9→10；`00_meta/meta.json` 与 `10_rac/meta.json` 的应用内版本同时 0.33→0.34。
@@ -38,7 +38,7 @@ version strings only; no verdict change, no core-file-set change, `kernel/` unto
 
 本版只改对外自述与版本号，不改判据、不改核心件集合，也不动 `kernel/`。
 
-- **加号依据：0.32→0.33（+0.01 同档正常晋升）** — 依据 `HX\personal\20_view\di00_qidong_zongze.txt` L55—60 的 0.6.8 规则；随包内核仍 core `v0.2.6`，不跨档再加号。
+- **加号依据：0.32→0.33（+0.01 同档正常晋升）** — 依据 `ROOT\personal\20_view\di00_qidong_zongze.txt` L55—60 的 0.6.8 规则；随包内核仍 core `v0.2.6`，不跨档再加号。
 - **0.2 三项状态改为「活区三端已复跑」** — README 双语 Roadmap 与状态行写明：①执行前约束、②执行中监管、③执行后审计均在 2026-11-09 于维护者活区三端复跑；同时写明**随包不附监督执行器**，本仓 `BUMO_JIANCHA_MODE` 仍为 `off`。
 - **订正** — 克隆命令与版本行按实物同步（13 个 tag、9 条 2026-11-09 授权条目）；`00_meta/meta.json` 与 `10_rac/meta.json` 的应用内版本同时 0.32→0.33。
 - **维护暂停** — 每版照旧写「维护暂停，稳定可用」；本版补一句维护者口径：哪一版才算最终暂停版尚未确定，因此仍按不定时更新发布。
@@ -55,7 +55,7 @@ version strings only; no verdict change, no core-file-set change, `kernel/` unto
 
 本版只修「发布件自述与实物不一致」，不改判定、不改核心件集合。
 
-- **加号依据：0.31→0.32（+0.01 同档正常晋升）** — 依据 `HX\personal\20_view\di00_qidong_zongze.txt` L55—60 的 0.6.8 规则；随包内核仍 core `v0.2.6`，不跨档再加号。
+- **加号依据：0.31→0.32（+0.01 同档正常晋升）** — 依据 `ROOT\personal\20_view\di00_qidong_zongze.txt` L55—60 的 0.6.8 规则；随包内核仍 core `v0.2.6`，不跨档再加号。
 - **`20_view/web/core_manifest.json` 的 `index.html` 哈希改为实物值** — 旧值 `17db952b…` 是 logKey 分组目录名修正前的版本；现按磁盘 12 件逐件重算，`generated` 改为 `2026-11-09`，`core_version` 仍 `0.10`。
 - **README 自述按实物校正** — 英文侧「应用内版本」停在 `0.30`，改为 `0.32`；克隆命令的 tag 由 `v0.18` 改为 `v0.20`；`A10` 段旧文称「随附零条目模板、按设计为红」，与实际（随附 8 条 2026-11-09 条目、`A10` 为 PASS）不符，按实物改写。
 - **未变** — 规则 0 条（声明式）、检查项 28；A10／A13 判据不变；`check --strict` 仍 `ALL PASS（A段 12 项 + B段 16 项）`。
@@ -70,7 +70,7 @@ version strings only; no verdict change, no core-file-set change, `kernel/` unto
 
 本版同步 core `v0.2.6`：A13 基线按端分文件存放，首次纳入基线时如实标注「未授权基线建立」；判定口径不变。
 
-- **加号依据：0.30→0.31（+0.01 同档正常晋升；0.2.5→0.2.6 属 0.2.x 同档，不跨档）** — 依据 `HX\personal\20_view\di00_qidong_zongze.txt` L55—60 的 0.6.8／0.6.9 规则。
+- **加号依据：0.30→0.31（+0.01 同档正常晋升；0.2.5→0.2.6 属 0.2.x 同档，不跨档）** — 依据 `ROOT\personal\20_view\di00_qidong_zongze.txt` L55—60 的 0.6.8／0.6.9 规则。
 - **随包内核 `kernel/bumao_core/` 同步 core `v0.2.6`** — 改动 2 件：`engine.py`、`__init__.py`。
 - **未变** — 规则 0 条／28 项检查；A10／B16 等判据不变。
 - **应用内版本 `0.30` → `0.31`** — `00_meta/meta.json`、`10_rac/meta.json`；`README.md` 两个版本空间说明同步。
@@ -82,7 +82,7 @@ version strings only; no verdict change, no core-file-set change, `kernel/` unto
 
 本版同步 core `v0.2.5`：内核测试件与运行层文案不再命中发布端测试词闸门，测试与运行行为不变。
 
-- **加号依据：0.29→0.30（+0.01 同档正常晋升）** — 依据 `HX\personal\20_view\di00_qidong_zongze.txt` L55—60 的 0.6.8 规则。
+- **加号依据：0.29→0.30（+0.01 同档正常晋升）** — 依据 `ROOT\personal\20_view\di00_qidong_zongze.txt` L55—60 的 0.6.8 规则。
 - **随包内核 `kernel/bumao_core/` 同步 core `v0.2.5`** — 改动 6 件，只改文案与测试临时件名，不改判定与测试行为。
 - **发布 tag** — `v0.18` → `v0.19`；应用内版本 `0.29` → `0.30`。
 - **未变** — 规则 0 条／28 项检查；A10／A13 判据不变。
@@ -91,7 +91,7 @@ version strings only; no verdict change, no core-file-set change, `kernel/` unto
 
 本版同步 core `v0.2.2`（commit `140d304`）随包内核，并把应用内版本补齐到发布序列号。Kernel sync to core v0.2.2; in-app version back-filled to the release series.
 
-- **加号依据：0.17→0.18（+0.01 正常晋升）→0.28（+0.10 内核跨档 0.1→0.2，同一版内叠加）** — 依据 `HX\personal\20_view\di00_qidong_zongze.txt` L55—60 的 0.6.8 逐级加号规则，不跳号、不跨级。
+- **加号依据：0.17→0.18（+0.01 正常晋升）→0.28（+0.10 内核跨档 0.1→0.2，同一版内叠加）** — 依据 `ROOT\personal\20_view\di00_qidong_zongze.txt` L55—60 的 0.6.8 逐级加号规则，不跳号、不跨级。
 - **应用内版本 `0.10` → `0.28`** — 生效声明 `00_meta/meta.json` 与执行器实际读取的 `10_rac/meta.json` 同步；`README.md` 两个版本空间说明同步。
 - **随包内核同步到 core `v0.2.2`** — 以 tag 内容为准，非工作树拷贝；整目录覆盖 `kernel/bumao_core/`，新增 `host_reference.py`、`test_a10_policy.py`、`test_gate_registry.py` 与 `jiancha/` 运行层子包。
 - **未变** — 规则 0 条／28 项检查；`A10`／`A13` 判定逻辑与判据输入无改动。
@@ -174,7 +174,7 @@ version strings only; no verdict change, no core-file-set change, `kernel/` unto
 
 Kernel sync to core v0.2.2; in-app version back-filled to the release series.
 
-- **Bump rationale: 0.17→0.18 (+0.01 normal promotion) →0.28 (+0.10, kernel crossing tiers 0.1→0.2, stacked within one release)** — per the 0.6.8 stepwise bump rule at `HX\personal\20_view\di00_qidong_zongze.txt` L55—60: no skipped numbers, no skipped tiers.
+- **Bump rationale: 0.17→0.18 (+0.01 normal promotion) →0.28 (+0.10, kernel crossing tiers 0.1→0.2, stacked within one release)** — per the 0.6.8 stepwise bump rule at `ROOT\personal\20_view\di00_qidong_zongze.txt` L55—60: no skipped numbers, no skipped tiers.
 - **In-app version `0.10` → `0.28`** — the effective declaration `00_meta/meta.json` and the `10_rac/meta.json` actually read by the executor are aligned; the two-version-spaces note in `README.md` is aligned.
 - **Bundled kernel synced to core `v0.2.2`** — taken from the tag contents, not a working-tree copy; the whole directory overwrites `kernel/bumao_core/`, adding `host_reference.py`, `test_a10_policy.py`, `test_gate_registry.py` and the `jiancha/` runtime subpackage.
 - **Unchanged** — 0 rules / 28 checks; the `A10` / `A13` verdict logic and evidence inputs are untouched.

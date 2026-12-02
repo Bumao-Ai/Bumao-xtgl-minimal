@@ -7,7 +7,7 @@
 另附「指纹」：本次检查时关键文件的 sha256。接入层用它判断闸门结论是否过期——
 闸门过了但文件随后被改，指纹即对不上，监管按未通过处理（失败关闭）。
 
-用法：python gate_check.py [--out <path>] [--root <GCML 根>]
+用法：python gate_check.py [--out <path>] [--root <WORKROOT 根>]
 """
 import hashlib
 import io
@@ -19,18 +19,18 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAB = os.path.dirname(HERE)
-# 落 live 后由包位置向上推根（jiancha→10_rac→personal→HX→GCML），不写死盘符。
-DEFAULT_ROOT = os.environ.get("BUMO_GCML_ROOT") or os.path.dirname(
+# 落 live 后由包位置向上推根（jiancha→10_rac→personal→_ROOT→WORKROOT），不写死盘符。
+DEFAULT_ROOT = os.environ.get("BUMO_ROOT") or os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.dirname(HERE))))
 
-CONTRACT = "HX/kernel/kernel_contract.json"
-WEB_MANIFEST = "HX/personal/20_view/web/core_manifest.json"
-WEB_DIR = "HX/personal/20_view/web"
+CONTRACT = "_ROOT/kernel/kernel_contract.json"
+WEB_MANIFEST = "_ROOT/personal/20_view/web/core_manifest.json"
+WEB_DIR = "_ROOT/personal/20_view/web"
 FINGERPRINT_FILES = [
-    "HX/personal/10_rac/mcp_server.py",
-    "HX/personal/10_rac/capability.py",
-    "HX/personal/10_rac/output_guard.py",
-    "HX/personal/10_rac/pretool_guard/core.py",
+    "_ROOT/personal/10_rac/mcp_server.py",
+    "_ROOT/personal/10_rac/capability.py",
+    "_ROOT/personal/10_rac/output_guard.py",
+    "_ROOT/personal/10_rac/pretool_guard/core.py",
     WEB_MANIFEST,
     CONTRACT,
 ]
@@ -99,7 +99,7 @@ def group_b(root):
 
 
 def run(root=None):
-    root = root or os.environ.get("BUMO_GCML_ROOT") or DEFAULT_ROOT
+    root = root or os.environ.get("BUMO_ROOT") or DEFAULT_ROOT
     a = group_a(root)
     b = group_b(root)
     files_sha = {}

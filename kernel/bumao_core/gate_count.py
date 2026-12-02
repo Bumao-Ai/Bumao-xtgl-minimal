@@ -29,7 +29,7 @@
     python gate_count.py --no-run        # 只静态计数，不跑 check（快）
     python gate_count.py <端名>          # 只算一端
 
-前提：本件必须位于 <HX>/kernel/bumao_core，且 <HX> 下同级检出三端
+前提：本件必须位于 <_ROOT>/kernel/bumao_core，且 <_ROOT> 下同级检出三端
       （community／minimal／personal，各含 10_rac 与 20_view）。
       不满足时打印「需要三端同级检出」并退出码 2，不判 PASS/FAIL。
 
@@ -51,15 +51,15 @@ import subprocess
 import sys
 import time
 
-HERE = os.path.dirname(os.path.abspath(__file__))          # .../HX/kernel/bumao_core
-HX = os.path.dirname(os.path.dirname(HERE))                # .../HX
+HERE = os.path.dirname(os.path.abspath(__file__))          # .../_ROOT/kernel/bumao_core
+_ROOT = os.path.dirname(os.path.dirname(HERE))                # .../_ROOT
 PY = sys.executable
 
-# 端列表从 HX 目录结构发现：同时含 10_rac 与 20_view 的目录即为一端；不硬编码端名。
+# 端列表从 _ROOT 目录结构发现：同时含 10_rac 与 20_view 的目录即为一端；不硬编码端名。
 EDITIONS = tuple(sorted(
-    d for d in os.listdir(HX)
-    if os.path.isdir(os.path.join(HX, d, "10_rac"))
-    and os.path.isdir(os.path.join(HX, d, "20_view"))
+    d for d in os.listdir(_ROOT)
+    if os.path.isdir(os.path.join(_ROOT, d, "10_rac"))
+    and os.path.isdir(os.path.join(_ROOT, d, "20_view"))
 ))
 
 # check --strict 结论行的两种历史写法：
@@ -70,7 +70,7 @@ _CONCL2 = re.compile(r"ALL PASS\s*\(\s*(\d+)\s*gates?\s*\)")
 
 
 def rac_dir(edition):
-    return os.path.join(HX, edition, "10_rac")
+    return os.path.join(_ROOT, edition, "10_rac")
 
 
 def find_wrapper(edition):
@@ -215,27 +215,27 @@ def count_edition(edition, do_run):
 
 
 def _env_ok():
-    """检查运行前提：<HX>/kernel/bumao_core 布局 + 三端同级检出。
+    """检查运行前提：<_ROOT>/kernel/bumao_core 布局 + 三端同级检出。
 
     返回 (ok, msg)。ok=False 时由 main 以退出码 2 结束，不判 PASS/FAIL。
-    这样单仓 clone（bumao_core 直接在 repo 根）不会把父目录当成 HX 去扫别的仓，
+    这样单仓 clone（bumao_core 直接在 repo 根）不会把父目录当成 _ROOT 去扫别的仓，
     也不会在 0 端时打出「PASS 0 端」的假绿。
     """
     parent = os.path.dirname(HERE)
     if os.path.basename(parent).lower() != "kernel":
         return False, (
-            "需要三端同级检出：本件必须位于 <HX>/kernel/bumao_core 布局。\n"
+            "需要三端同级检出：本件必须位于 <_ROOT>/kernel/bumao_core 布局。\n"
             "  当前 HERE = %s\n"
             "  父目录名 = %s（应为 kernel）\n"
-            "  说明：单仓 clone 或发布仓布局下，HX 会指到仓外目录；本件拒绝在此运行。"
+            "  说明：单仓 clone 或发布仓布局下，_ROOT 会指到仓外目录；本件拒绝在此运行。"
             % (HERE, os.path.basename(parent)))
     if len(EDITIONS) < 3:
         return False, (
             "需要三端同级检出（community／minimal／personal，各含 10_rac 与 20_view）。\n"
-            "  当前 HX = %s\n"
+            "  当前 _ROOT = %s\n"
             "  发现 %d 端：%s\n"
             "  说明：少于三端时计数口径不成立，不判 PASS/FAIL。"
-            % (HX, len(EDITIONS), ", ".join(EDITIONS) or "（无）"))
+            % (_ROOT, len(EDITIONS), ", ".join(EDITIONS) or "（无）"))
     return True, ""
 
 
@@ -261,7 +261,7 @@ def main():
     print("执行时间: %s" % time.strftime("%Y-%m-%d %H:%M:%S %z"))
     print("工作目录: %s" % HERE)
     print("解释器  : %s" % PY)
-    print("HX      : %s" % HX)
+    print("_ROOT      : %s" % _ROOT)
     print("=" * 78)
     print("原始输出：")
     print()

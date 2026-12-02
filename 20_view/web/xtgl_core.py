@@ -2775,10 +2775,10 @@ class Console:
         hx = (self.root.parent.parent if self.root else None)
         rows = [("本端项目根", self.root or "", "resolve_root 现读"),
                 ("web 目录", HERE, "本件所在"),
-                ("HX 层", (hx / "HX") if hx else "", "三端共用的上一层"),
-                ("内核包", (hx / "HX" / "kernel" / "bumao_core") if hx else "", "HX/kernel/bumao_core"),
-                (self.label("community"), (hx / "HX" / "community") if hx else "", "HX/community"),
-                (self.label("minimal"), (hx / "HX" / "minimal") if hx else "", "HX/minimal"),
+                ("ROOT 层", (hx / "ROOT") if hx else "", "三端共用的上一层"),
+                ("内核包", (hx / "ROOT" / "kernel" / "bumao_core") if hx else "", "ROOT/kernel/bumao_core"),
+                (self.label("community"), (hx / "ROOT" / "community") if hx else "", "ROOT/community"),
+                (self.label("minimal"), (hx / "ROOT" / "minimal") if hx else "", "ROOT/minimal"),
                 ("配置件", self.config_path, "本端 web_config.json"),
                 ("准则真身", (self.root / "10_rac" / "zhunze") if self.root else "", "闸门跑的那份"),
                 ("缺陷台账", (self._cfg_path(self.cfg["defects"])
