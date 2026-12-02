@@ -88,4 +88,4 @@ README 双语 Roadmap 第 2 条按上述实跑改写；维护暂停段照旧，�
 授权来源：本日授权（脱敏，全文存本机留档）。
 用户批准原文：「授权」
 
-【第 12 号】2026-12-02 邓雨杭裁定「授权」公开仓脱敏与口径订正：改名内部标识符/移除内部件/重写对外文案，点名 10_rac/BumaoXTGL_Minimal_v01.py、10_rac/tests/test_reverse.py、20_view/web/index.html、20_view/web/setup.html、20_view/web/tutorial.html、20_view/web/xtgl_core.py、CHANGELOG.md、kernel/bumao_core/bumao_core_rules.py、kernel/bumao_core/gate_count.py、kernel/bumao_core/gate_registry.py、kernel/bumao_core/jiancha/gate_check.py、kernel/bumao_core/jiancha/jiancha_canshu.json、kernel/bumao_core/test_equivalence.py。
+【第 12 号】2026-12-02 用户裁定「授权」公开仓脱敏与口径订正：改名内部标识符/移除内部件/重写对外文案，点名 10_rac/BumaoXTGL_Minimal_v01.py、10_rac/tests/test_reverse.py、20_view/web/index.html、20_view/web/setup.html、20_view/web/tutorial.html、20_view/web/xtgl_core.py、CHANGELOG.md、kernel/bumao_core/bumao_core_rules.py、kernel/bumao_core/gate_count.py、kernel/bumao_core/gate_registry.py、kernel/bumao_core/jiancha/gate_check.py、kernel/bumao_core/jiancha/jiancha_canshu.json、kernel/bumao_core/test_equivalence.py。

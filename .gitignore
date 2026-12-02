@@ -29,3 +29,5 @@ _tmp_*
 30_taizhang/check_last.json
 00_meta/a13_benlun_jizhun.json
 00_meta/a13_benlun_jizhun.*.json
+
+*.egg-info/
