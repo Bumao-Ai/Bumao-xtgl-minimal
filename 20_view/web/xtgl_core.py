@@ -1398,7 +1398,9 @@ class Console:
             if not spec.get("enabled") or not spec.get("dir"):
                 add("规则层·" + LAYER_LABEL[layer], True, "未启用", warn=True)
                 continue
-            d = target / spec["dir"]
+            d = target / eng["cwd"] / spec["dir"]
+            if not d.is_dir():
+                d = target / spec["dir"]
             add("规则层·" + LAYER_LABEL[layer], d.is_dir(),
                 "%s（%d 个 json）" % (spec["dir"], len(list(d.glob('*.json'))) if d.is_dir() else 0))
         try:
