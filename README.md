@@ -13,8 +13,8 @@ Status: maintenance pause
 ![runtime](https://img.shields.io/badge/runtime-stdlib%20only-informational)
 [![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/Bumao-Ai/badge.svg)](https://hub.xerj.org/contributors/Bumao-Ai)
 
-> **Two version spaces** — the in-app version in `00_meta/meta.json` is `0.35`; the repository release tag is `v0.35`. They are two independent numbering spaces, not the same number.
-> **两个版本空间** — 应用内版本（`00_meta/meta.json`）是 `0.35`；仓库发布 tag 是 `v0.35`。这是两个独立的编号空间，不是同一个数字。
+> **Two version spaces** — the in-app version in `00_meta/meta.json` is `0.35`; the repository release tag is `v0.35`. Since the 2026-11-14 ruling they are aligned to one number: the tag is the in-app version with a `v` prefix.
+> **两个版本空间** — 应用内版本（`00_meta/meta.json`）是 `0.35`；仓库发布 tag 是 `v0.35`。自 2026-11-14 裁定后二者对齐为同一号：tag 即应用内版本加 `v` 前缀。
 >
 > **Cold start** — to resume iteration, start from [`RETURN_HERE.md`](RETURN_HERE.md).
 > **冷启动** — 恢复迭代从 [`RETURN_HERE.md`](RETURN_HERE.md) 开始。
@@ -133,7 +133,7 @@ Copyright 2026 Bumao
 ![checks](https://img.shields.io/badge/checks-28-brightgreen)
 ![runtime](https://img.shields.io/badge/runtime-stdlib%20only-informational)
 
-> **两个版本空间** — 应用内版本（`00_meta/meta.json`）是 `0.35`；仓库发布 tag 是 `v0.35`。这是两个独立的编号空间，不是同一个数字。
+> **两个版本空间** — 应用内版本（`00_meta/meta.json`）是 `0.35`；仓库发布 tag 是 `v0.35`。自 2026-11-14 裁定后二者对齐为同一号：tag 即应用内版本加 `v` 前缀。
 >
 > **冷启动** — 恢复迭代从 [`RETURN_HERE.md`](RETURN_HERE.md) 开始。
 
